@@ -29,7 +29,6 @@ public abstract class LineStatsColumn implements VcsLogCustomColumn<LineStatsCol
     @Override public String getId() { return added ? "GitLineStats.Added" : "GitLineStats.Deleted"; }
     @Override public String getLocalizedName() { return added ? "Lines added (+)" : "Lines deleted (-)"; }
     @Override public boolean isDynamic() { return true; }
-    @Override public boolean isResizable() { return true; }
     @Override public boolean isEnabledByDefault() { return true; }
 
     // Raw collection is intentional: it overrides the Kotlin declaration regardless of wildcard generation.

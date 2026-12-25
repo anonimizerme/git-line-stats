@@ -2,10 +2,10 @@ package io.github.gitlinestats;
 
 import com.intellij.openapi.Disposable;
 import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.application.ReadAction;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.progress.ProcessCanceledException;
 import com.intellij.openapi.project.Project;
+import com.intellij.openapi.util.Computable;
 import com.intellij.openapi.vcs.changes.Change;
 import com.intellij.openapi.vcs.changes.ChangeListChange;
 import com.intellij.openapi.vcs.changes.ChangeListDecorator;
@@ -76,7 +76,8 @@ public final class ChangeListStats implements ChangeListDecorator, Disposable {
             var files = new ArrayList<Change>();
             for (Change change : list.getChanges()) {
                 if (change instanceof ChangeListChange) {
-                    var partial = ReadAction.compute(() -> splitFileCounts(project, list, change));
+                    var partial = ApplicationManager.getApplication().runReadAction(
+                            (Computable<GitStats.Counts>) () -> splitFileCounts(project, list, change));
                     if (partial != null) {
                         total = total.plus(partial.added(), partial.deleted(), 0);
                         continue;
