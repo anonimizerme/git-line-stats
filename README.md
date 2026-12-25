@@ -12,11 +12,11 @@ Open **Commit** and look at the changelist header. Here, five files contain **12
 
 ## Git Log
 
-Open **Git → Log**. The **Lines added (+)** and **Lines deleted (-)** columns show the size of each commit. Drag the columns to reposition them. If either column is hidden, open **Presentation Settings → Show Columns** and enable it.
+Open **Git → Log** to see [how many lines each commit added and deleted](docs/git-log.png). Both columns are visible by default. Drag their headers to reorder them, or [choose which columns to show](#git-log-column-settings).
 
-![Git Log with six example commits. Highlight matching text added 24 lines and deleted 6. Remove duplicate requests added 5 lines and deleted 19.](docs/git-log.png)
+<img src="docs/git-log-columns.png" width="768" alt="Visible Columns with Lines added (+) and Lines deleted (-) checked. In Git Log, Highlight matching text shows 24 additions in green and 6 deletions in red.">
 
-_Both examples use a fictional project and sample commits. The appearance depends on your IDE theme._
+_The illustrations use a fictional project and sample commits. The appearance depends on your IDE theme._
 
 ## Install
 
@@ -27,6 +27,14 @@ The packaged plugin targets **WebStorm 2026.3.x** (build **263**). Enable the bu
 3. Select the downloaded ZIP and restart WebStorm if prompted. Open a Git project to see the counts.
 
 To try a build before release, sign in to GitHub, open a successful [main workflow run](https://github.com/anonimizerme/git-line-stats/actions/workflows/build.yml?query=branch%3Amain) and download the plugin ZIP under **Artifacts**. Follow steps 2 and 3 to install or update it.
+
+## Git Log column settings
+
+1. Open **Settings → Version Control → Log**.
+2. On the right, scroll to **Visible Columns**.
+3. Check or uncheck **Lines added (+)** and **Lines deleted (-)** independently.
+
+<img src="docs/git-log-settings.png" width="742" alt="WebStorm Settings with Log selected under Version Control on the left and both line count checkboxes enabled under Visible Columns on the right.">
 
 ## How to read the counts
 
