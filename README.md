@@ -4,17 +4,17 @@ See how many lines changed before you commit and while browsing Git history. Git
 
 [Download a release](https://github.com/anonimizerme/git-line-stats/releases) · [Latest builds](https://github.com/anonimizerme/git-line-stats/actions/workflows/build.yml?query=branch%3Amain) · [Install](#install)
 
-## Commit
-
-Open **Commit** and look at the changelist header. Here, five files contain **128 additions** and **18 deletions**. The total covers the entire changelist, including unchecked files. Each changelist gets its own total.
-
-<img src="docs/commit.png" width="450" alt="Changes header showing 5 files, +128 lines and −18 lines above a list of search feature files">
-
 ## Git Log
 
 Open **Git → Log** to see [how many lines each commit added and deleted](docs/git-log.png). Both columns are visible by default. Drag their headers to reorder them, or [choose which columns to show](#git-log-column-settings).
 
 <img src="docs/git-log-columns.png" width="768" alt="Visible Columns with Lines added (+) and Lines deleted (-) checked. In Git Log, Highlight matching text shows 24 additions in green and 6 deletions in red.">
+
+## Commit
+
+Open **Commit** and look at the changelist header. Here, five files contain **128 additions** and **18 deletions**. The total covers the entire changelist, including unchecked files. Each changelist gets its own total.
+
+<img src="docs/commit.png" width="450" alt="Changes header showing 5 files, +128 lines and −18 lines above a list of search feature files">
 
 _The illustrations use a fictional project and sample commits. The appearance depends on your IDE theme._
 
