@@ -1,0 +1,80 @@
+name: Build and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      package: ${{ steps.package.outputs.file }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Test line counts against Git
+        run: bash scripts/test-core.sh
+
+      - name: Get WebStorm 2026.3.1
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.tar.gz -o webstorm.tar.gz
+          echo '5e71f928b8606196569fa94388dccc5e8b8ac0b61b534473b8ce17ef775e5db1  webstorm.tar.gz' | sha256sum --check
+          mkdir webstorm
+          tar -xzf webstorm.tar.gz --strip-components=1 -C webstorm
+
+      - name: Build and check the plugin ZIP
+        id: package
+        run: |
+          python3 scripts/build-local.py --ide "$RUNNER_TEMP/webstorm"
+          files=(build/distributions/git-line-stats-*-263.zip)
+          [[ ${#files[@]} == 1 ]]
+          unzip -tq "${files[0]}"
+          file=$(basename "${files[0]}")
+          if [[ "$GITHUB_REF_TYPE" == tag && "$file" != "git-line-stats-${GITHUB_REF_NAME#v}-263.zip" ]]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match $file"
+            exit 1
+          fi
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: build/distributions/${{ steps.package.outputs.file }}
+          archive: false
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.build.outputs.package }}
+          skip-decompress: true
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ needs.build.outputs.package }}
+        run: |
+          unzip -tq "$PACKAGE"
+          gh release create "$GITHUB_REF_NAME" "$PACKAGE" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Git Line Stats $GITHUB_REF_NAME" --generate-notes

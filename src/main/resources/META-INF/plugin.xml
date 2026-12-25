@@ -1,0 +1,21 @@
+<idea-plugin>
+    <id>io.github.gitlinestats</id>
+    <name>Git Line Stats</name>
+    <version>0.2.0</version>
+    <vendor>Git Line Stats</vendor>
+    <idea-version since-build="253" until-build="253.*"/>
+    <description><![CDATA[
+      <p>Shows total lines added and deleted in each Commit changelist header and in two Git Log columns.</p>
+      <p>Counts Git numstat output in small background batches and caches the results for the current IDE session.
+      Merge commits are compared against their first parent. Binary file contents are excluded.</p>
+      <p>Enable the columns via Git Log &rarr; Presentation Settings &rarr; Show Columns.</p>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+    <depends>Git4Idea</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <vcs.changeListDecorator implementation="io.github.gitlinestats.ChangeListStats"/>
+        <vcsLogCustomColumn implementation="io.github.gitlinestats.AddedColumn"/>
+        <vcsLogCustomColumn implementation="io.github.gitlinestats.DeletedColumn"/>
+    </extensions>
+</idea-plugin>

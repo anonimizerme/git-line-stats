@@ -1,0 +1,11 @@
+.gradle/
+.intellijPlatform/
+.idea/
+build/
+*.iml
+out/
+*.class
+*.jar
+*.zip
+.DS_Store
+__pycache__/
