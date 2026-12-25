@@ -12,9 +12,9 @@ Open **Git → Log** to see [how many lines each commit added and deleted](docs/
 
 ## Commit
 
-Open **Commit** and look at the changelist header. Here, five files contain **128 additions** and **18 deletions**. The total covers the entire changelist, including unchecked files. Each changelist gets its own total.
+Open **Commit** and look at the [changelist header](docs/commit.png). Here, five files contain **128 additions** and **18 deletions**. The total covers the entire changelist, including unchecked files. Each changelist gets its own total.
 
-<img src="docs/commit.png" width="450" alt="Changes header showing 5 files, +128 lines and −18 lines above a list of search feature files">
+<img src="docs/commit-changelist.png" width="768" alt="The Changes header in Commit shows +128 lines added and −18 lines deleted across five files.">
 
 _The illustrations use a fictional project and sample commits. The appearance depends on your IDE theme._
 
